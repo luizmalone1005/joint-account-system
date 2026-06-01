@@ -1,0 +1,6 @@
+.DS_Store
+.jdk/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+mobile/build/

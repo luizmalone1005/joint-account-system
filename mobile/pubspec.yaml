@@ -1,0 +1,39 @@
+name: joint_account_mobile
+description: Joint Account Banking System - Mobile App for Signatories
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP client
+  http: ^1.1.0
+
+  # Secure token storage
+  flutter_secure_storage: ^9.0.0
+
+  # State management
+  provider: ^6.1.1
+
+  # Navigation
+  go_router: ^12.1.1
+
+  # UI enhancements
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+
+  # Utilities
+  intl: ^0.18.1
+  pin_code_fields: ^8.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

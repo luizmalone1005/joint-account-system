@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [[ -x "$ROOT_DIR/.jdk/Contents/Home/bin/java" ]]; then
+  export JAVA_HOME="$ROOT_DIR/.jdk/Contents/Home"
+elif [[ -x "$ROOT_DIR/.jdk/temurin-17/Contents/Home/bin/java" ]]; then
+  export JAVA_HOME="$ROOT_DIR/.jdk/temurin-17/Contents/Home"
+elif [[ -x "/usr/local/opt/openjdk@17/bin/java" ]]; then
+  export JAVA_HOME="/usr/local/opt/openjdk@17"
+elif [[ -x "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/java" ]]; then
+  export JAVA_HOME="/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home"
+else
+  echo "Java 17 was not found." >&2
+  echo "Install Temurin/OpenJDK 17, or place a JDK at .jdk/temurin-17/Contents/Home." >&2
+  exit 1
+fi
+
+export PATH="$JAVA_HOME/bin:$PATH"
+
+echo "Using JAVA_HOME=$JAVA_HOME"
+java -version
+
+exec "$ROOT_DIR/backend/mvnw" "$@"
