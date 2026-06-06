@@ -3,9 +3,11 @@ package com.jointbank.service;
 import com.jointbank.dto.AccountResponse;
 import com.jointbank.dto.CreateAccountRequest;
 import com.jointbank.dto.SignatoryDTO;
+import com.jointbank.dto.UpdateAccountRequest;
 import com.jointbank.entity.JointAccount;
 import com.jointbank.entity.Organization;
 import com.jointbank.entity.User;
+import com.jointbank.enums.AccountStatus;
 import com.jointbank.exception.BusinessRuleException;
 import com.jointbank.exception.ResourceNotFoundException;
 import com.jointbank.repository.JointAccountRepository;
@@ -52,9 +54,7 @@ public class AccountService {
      * Returns a single account by ID.
      */
     public AccountResponse getAccountById(UUID accountId) {
-        JointAccount account = accountRepository.findById(accountId)
-            .orElseThrow(() -> new ResourceNotFoundException("Account not found: " + accountId));
-        return toResponse(account);
+        return toResponse(getAccountOrThrow(accountId));
     }
 
     /**
@@ -89,6 +89,38 @@ public class AccountService {
         return toResponse(accountRepository.save(account));
     }
 
+    @Transactional
+    public AccountResponse updateAccount(UUID accountId, UpdateAccountRequest request) {
+        JointAccount account = getAccountOrThrow(accountId);
+        List<User> signatories = account.getSignatories();
+
+        if (request.getSignatoryIds() != null && !request.getSignatoryIds().isEmpty()) {
+            signatories = userRepository.findAllById(request.getSignatoryIds());
+            if (signatories.size() != request.getSignatoryIds().size()) {
+                throw new BusinessRuleException("One or more signatory IDs are invalid");
+            }
+        }
+
+        if (request.getRequiredApprovals() > signatories.size()) {
+            throw new BusinessRuleException(
+                "Required approvals (" + request.getRequiredApprovals() +
+                ") cannot exceed total signatories (" + signatories.size() + ")"
+            );
+        }
+
+        account.setAccountName(request.getAccountName());
+        account.setRequiredApprovals(request.getRequiredApprovals());
+        account.setSignatories(signatories);
+        return toResponse(accountRepository.save(account));
+    }
+
+    @Transactional
+    public AccountResponse updateStatus(UUID accountId, AccountStatus status) {
+        JointAccount account = getAccountOrThrow(accountId);
+        account.setStatus(status);
+        return toResponse(accountRepository.save(account));
+    }
+
     // ============================================================
     //  Mapping
     // ============================================================
@@ -100,6 +132,8 @@ public class AccountService {
         dto.setAccountName(account.getAccountName());
         dto.setBalance(account.getBalance());
         dto.setRequiredApprovals(account.getRequiredApprovals());
+        AccountStatus status = account.getStatus() != null ? account.getStatus() : AccountStatus.ACTIVE;
+        dto.setStatus(status.name());
         dto.setTotalSignatories(account.getSignatories().size());
         dto.setOrganizationName(account.getOrganization().getName());
         dto.setOrganizationId(account.getOrganization().getId());
@@ -132,5 +166,10 @@ public class AccountService {
             candidate = prefix + digits;
         }
         return candidate;
+    }
+
+    private JointAccount getAccountOrThrow(UUID accountId) {
+        return accountRepository.findById(accountId)
+            .orElseThrow(() -> new ResourceNotFoundException("Account not found: " + accountId));
     }
 }

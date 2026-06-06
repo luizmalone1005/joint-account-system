@@ -3,6 +3,7 @@ package com.jointbank.service;
 import com.jointbank.dto.*;
 import com.jointbank.entity.*;
 import com.jointbank.enums.ApprovalStatus;
+import com.jointbank.enums.AccountStatus;
 import com.jointbank.enums.TransactionStatus;
 import com.jointbank.enums.TransactionType;
 import com.jointbank.exception.BusinessRuleException;
@@ -52,6 +53,11 @@ public class TransactionService {
     public TransactionResponse createTransaction(CreateTransactionRequest request, User initiator) {
         JointAccount account = accountRepository.findById(request.getAccountId())
             .orElseThrow(() -> new ResourceNotFoundException("Account not found: " + request.getAccountId()));
+
+        AccountStatus accountStatus = account.getStatus() != null ? account.getStatus() : AccountStatus.ACTIVE;
+        if (accountStatus != AccountStatus.ACTIVE) {
+            throw new BusinessRuleException("Account is " + accountStatus + " and cannot create new transactions");
+        }
 
         // Validate initiator is a signatory on this account
         boolean isSignatory = account.getSignatories().stream()

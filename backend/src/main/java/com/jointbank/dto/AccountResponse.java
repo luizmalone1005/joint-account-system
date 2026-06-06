@@ -13,6 +13,7 @@ public class AccountResponse {
     private String accountName;
     private BigDecimal balance;
     private int requiredApprovals;
+    private String status;
     private int totalSignatories;
     private String organizationName;
     private UUID organizationId;

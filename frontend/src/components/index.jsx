@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import {
   LayoutDashboard, CreditCard, ArrowLeftRight,
   ShieldCheck, LogOut, Building2, Users, CheckSquare, X,
-  CheckCircle2, AlertCircle, Info
+  CheckCircle2, AlertCircle, Info, UserCircle, Settings, ChevronDown
 } from 'lucide-react'
 
 // ============================================================
@@ -12,6 +13,7 @@ import {
 export function Sidebar() {
   const { user, logout } = useAuth()
   const location = useLocation()
+  const [profileOpen, setProfileOpen] = useState(false)
 
   const navItems = [
     { to: '/',             icon: LayoutDashboard, label: 'Dashboard' },
@@ -44,17 +46,45 @@ export function Sidebar() {
       </div>
 
       {/* User info */}
-      <div style={{ padding: '16px 24px', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Logged in as</div>
-        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>{user?.fullName}</div>
-        <div style={{
-          display: 'inline-flex', alignItems: 'center',
-          background: 'rgba(212,168,67,0.15)', color: 'var(--gold-400)',
-          borderRadius: 999, padding: '2px 10px', fontSize: 11, fontWeight: 600,
-          marginTop: 6, textTransform: 'uppercase', letterSpacing: '0.08em'
-        }}>
-          {user?.role}
-        </div>
+      <div style={{ padding: '16px 16px', borderBottom: '1px solid var(--border)', position: 'relative' }}>
+        <button
+          type="button"
+          onClick={() => setProfileOpen(open => !open)}
+          className="profile-trigger"
+          aria-expanded={profileOpen}
+        >
+          <div style={{
+            width: 34, height: 34, borderRadius: '50%',
+            background: 'var(--gold-500)', color: 'var(--navy-950)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontWeight: 800
+          }}>
+            {user?.fullName?.charAt(0) || 'U'}
+          </div>
+          <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {user?.fullName}
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--gold-400)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              {user?.role}
+            </div>
+          </div>
+          <ChevronDown size={15} color="var(--text-muted)" />
+        </button>
+
+        {profileOpen && (
+          <div className="profile-menu">
+            <Link to="/profile" onClick={() => setProfileOpen(false)}>
+              <UserCircle size={16} /> Profile
+            </Link>
+            <Link to="/settings" onClick={() => setProfileOpen(false)}>
+              <Settings size={16} /> Settings
+            </Link>
+            <button type="button" onClick={logout}>
+              <LogOut size={16} /> Logout
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Nav */}
@@ -217,6 +247,26 @@ export function EmptyState({ icon, title, message }) {
       {icon && <div style={{ fontSize: 48, marginBottom: 16 }}>{icon}</div>}
       <h3>{title}</h3>
       <p>{message}</p>
+    </div>
+  )
+}
+
+export function ErrorMessage({ message }) {
+  if (!message) return null
+  return (
+    <div className="message message-error">
+      <AlertCircle size={16} />
+      {message}
+    </div>
+  )
+}
+
+export function SuccessMessage({ message }) {
+  if (!message) return null
+  return (
+    <div className="message message-success">
+      <CheckCircle2 size={16} />
+      {message}
     </div>
   )
 }

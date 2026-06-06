@@ -109,6 +109,9 @@ body {
 }
 .card:hover { border-color: var(--border-hover); }
 .card-gold { box-shadow: var(--shadow-glow); border-color: rgba(212,168,67,0.2); }
+.clickable-card { cursor: pointer; }
+.clickable-card:hover { transform: translateY(-2px); border-color: var(--gold-500); }
+.clickable-row { cursor: pointer; }
 
 /* Stat cards */
 .stat-grid {
@@ -223,6 +226,76 @@ tbody tr {
 tbody tr:hover { background: var(--surface-3); }
 tbody td { padding: 16px 20px; color: var(--text-secondary); }
 tbody td:first-child { color: var(--text-primary); font-weight: 500; }
+
+.profile-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.profile-trigger:hover {
+  background: var(--surface-3);
+  border-color: var(--border);
+}
+.profile-menu {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(100% - 8px);
+  z-index: 300;
+  background: var(--surface-2);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 6px;
+}
+.profile-menu a,
+.profile-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.profile-menu a:hover,
+.profile-menu button:hover {
+  color: var(--text-primary);
+  background: var(--surface-3);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.message-error {
+  background: rgba(229,62,62,0.1);
+  border: 1px solid var(--red-500);
+  color: var(--red-500);
+}
+.message-success {
+  background: rgba(26,171,95,0.1);
+  border: 1px solid var(--green-500);
+  color: var(--green-500);
+}
 
 /* Form controls */
 .form-group { margin-bottom: 20px; }

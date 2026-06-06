@@ -8,8 +8,12 @@ import DashboardPage        from './pages/DashboardPage'
 import TransactionsPage     from './pages/TransactionsPage'
 import TransactionDetailPage from './pages/TransactionDetailPage'
 import AccountsPage         from './pages/AccountsPage'
+import AccountDetailPage    from './pages/AccountDetailPage'
 import WithdrawalVerifyPage from './pages/WithdrawalVerifyPage'
 import { OrganizationsPage, UsersPage } from './pages/AdminPages'
+import OrganizationDetailPage from './pages/OrganizationDetailPage'
+import UserDetailPage from './pages/UserDetailPage'
+import ProfilePage, { SettingsPage } from './pages/ProfilePage'
 
 // Protected route wrapper
 function ProtectedRoute({ children }) {
@@ -62,6 +66,11 @@ function AppRoutes() {
           <Layout><AccountsPage /></Layout>
         </ProtectedRoute>
       } />
+      <Route path="/accounts/:id" element={
+        <ProtectedRoute>
+          <Layout><AccountDetailPage /></Layout>
+        </ProtectedRoute>
+      } />
       <Route path="/withdrawals" element={
         <ProtectedRoute>
           <Layout><WithdrawalVerifyPage /></Layout>
@@ -72,9 +81,29 @@ function AppRoutes() {
           <Layout><OrganizationsPage /></Layout>
         </ProtectedRoute>
       } />
+      <Route path="/organizations/:id" element={
+        <ProtectedRoute>
+          <Layout><OrganizationDetailPage /></Layout>
+        </ProtectedRoute>
+      } />
       <Route path="/users" element={
         <ProtectedRoute>
           <Layout><UsersPage /></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/users/:id" element={
+        <ProtectedRoute>
+          <Layout><UserDetailPage /></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/profile" element={
+        <ProtectedRoute>
+          <Layout><ProfilePage /></Layout>
+        </ProtectedRoute>
+      } />
+      <Route path="/settings" element={
+        <ProtectedRoute>
+          <Layout><SettingsPage /></Layout>
         </ProtectedRoute>
       } />
 

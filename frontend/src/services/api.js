@@ -42,6 +42,8 @@ export const accountAPI = {
   getAll: () => api.get('/accounts'),
   getById: (id) => api.get(`/accounts/${id}`),
   create: (data) => api.post('/accounts', data),
+  update: (id, data) => api.put(`/accounts/${id}`, data),
+  updateStatus: (id, status) => api.patch(`/accounts/${id}/status?status=${status}`),
 }
 
 // ============================================================
@@ -69,10 +71,23 @@ export const otpAPI = {
 // ============================================================
 export const adminAPI = {
   getOrganizations: () => api.get('/admin/organizations'),
+  getOrganization: (id) => api.get(`/admin/organizations/${id}`),
   createOrganization: (data) => api.post('/admin/organizations', data),
+  updateOrganization: (id, data) => api.put(`/admin/organizations/${id}`, data),
   getSignatories: () => api.get('/users/signatories'),
   verifyWithdrawalCode: (code) => api.get(`/admin/withdrawals/verify?code=${code}`),
   completeWithdrawal: (code) => api.post(`/admin/withdrawals/complete?code=${code}`),
+}
+
+// ============================================================
+//  USERS
+// ============================================================
+export const userAPI = {
+  getMe: () => api.get('/users/me'),
+  getAll: () => api.get('/users'),
+  getById: (id) => api.get(`/users/${id}`),
+  update: (id, data) => api.put(`/users/${id}`, data),
+  updateEnabled: (id, enabled) => api.patch(`/users/${id}/enabled?enabled=${enabled}`),
 }
 
 export default api

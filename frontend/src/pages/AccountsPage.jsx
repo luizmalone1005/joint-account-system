@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { accountAPI, adminAPI } from '../services/api'
 import { formatAmount, formatDate, PageLoader, EmptyState, Modal } from '../components'
 import { Plus, Users } from 'lucide-react'
 
 export default function AccountsPage() {
+  const navigate = useNavigate()
   const [accounts, setAccounts] = useState([])
   const [loading, setLoading] = useState(true)
   const [showCreate, setShowCreate] = useState(false)
@@ -73,7 +75,7 @@ export default function AccountsPage() {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 20 }}>
           {accounts.map(acc => (
-            <div key={acc.id} className="card">
+            <div key={acc.id} className="card clickable-card" onClick={() => navigate(`/accounts/${acc.id}`)}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 16 }}>{acc.accountName}</div>
@@ -85,7 +87,7 @@ export default function AccountsPage() {
                   background: 'rgba(212,168,67,0.12)', color: 'var(--gold-400)',
                   borderRadius: 'var(--radius-sm)', padding: '4px 10px', fontSize: 12, fontWeight: 600
                 }}>
-                  {acc.requiredApprovals}/{acc.totalSignatories} sigs
+                  {acc.status || 'ACTIVE'}
                 </div>
               </div>
 
@@ -112,7 +114,7 @@ export default function AccountsPage() {
               </div>
 
               <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 12 }}>
-                Created {formatDate(acc.createdAt)}
+                Created {formatDate(acc.createdAt)} · {acc.requiredApprovals}/{acc.totalSignatories} approvals
               </div>
             </div>
           ))}

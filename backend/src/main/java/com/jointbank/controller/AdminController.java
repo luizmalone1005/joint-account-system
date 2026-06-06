@@ -43,6 +43,14 @@ public class AdminController {
         return ResponseEntity.ok(adminService.getOrganizationById(id));
     }
 
+    @PutMapping("/organizations/{id}")
+    public ResponseEntity<OrganizationResponse> updateOrganization(
+        @PathVariable UUID id,
+        @Valid @RequestBody UpdateOrganizationRequest request
+    ) {
+        return ResponseEntity.ok(adminService.updateOrganization(id, request));
+    }
+
     // ============================================================
     //  WITHDRAWAL VERIFICATION
     // ============================================================

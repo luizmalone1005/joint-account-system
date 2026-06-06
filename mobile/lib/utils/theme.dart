@@ -20,23 +20,23 @@ class AppColors {
 
   static const green500 = Color(0xFF1AAB5F);
   static const green100 = Color(0xFFD1F5E4);
-  static const red500   = Color(0xFFE53E3E);
-  static const red100   = Color(0xFFFED7D7);
+  static const red500 = Color(0xFFE53E3E);
+  static const red100 = Color(0xFFFED7D7);
   static const amber500 = Color(0xFFD97706);
   static const amber100 = Color(0xFFFEF3C7);
-  static const blue500  = Color(0xFF3B82F6);
-  static const blue100  = Color(0xFFDBEAFE);
+  static const blue500 = Color(0xFF3B82F6);
+  static const blue100 = Color(0xFFDBEAFE);
   static const purple500 = Color(0xFF7C3AED);
   static const purple100 = Color(0xFFEDE9FE);
 
-  static const textPrimary   = Color(0xFFF0F4F8);
+  static const textPrimary = Color(0xFFF0F4F8);
   static const textSecondary = Color(0xFF94A8BE);
-  static const textMuted     = Color(0xFF5A7290);
+  static const textMuted = Color(0xFF5A7290);
 
   static const surface1 = Color(0xFF0F1D35);
   static const surface2 = Color(0xFF162540);
   static const surface3 = Color(0xFF1C2E4A);
-  static const border   = Color(0x14FFFFFF); // rgba(255,255,255,0.08)
+  static const border = Color(0x14FFFFFF); // rgba(255,255,255,0.08)
 }
 
 ThemeData buildAppTheme() {
@@ -57,7 +57,8 @@ ThemeData buildAppTheme() {
       elevation: 0,
       centerTitle: false,
       titleTextStyle: GoogleFonts.sora(
-        fontSize: 18, fontWeight: FontWeight.w700,
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
       iconTheme: const IconThemeData(color: AppColors.textPrimary),
@@ -91,7 +92,7 @@ ThemeData buildAppTheme() {
         textStyle: GoogleFonts.sora(fontWeight: FontWeight.w700, fontSize: 15),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: AppColors.surface2,
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -112,5 +113,5 @@ ThemeData buildAppTheme() {
 }
 
 // API base URL
-const String kBaseUrl = 'http://10.0.2.2:8080/api'; // Android emulator
+const String kBaseUrl = 'http://localhost:8080/api';
 // const String kBaseUrl = 'http://localhost:8080/api'; // iOS simulator

@@ -2,6 +2,7 @@ package com.jointbank.service;
 
 import com.jointbank.dto.CreateOrganizationRequest;
 import com.jointbank.dto.OrganizationResponse;
+import com.jointbank.dto.UpdateOrganizationRequest;
 import com.jointbank.entity.Organization;
 import com.jointbank.exception.ResourceNotFoundException;
 import com.jointbank.repository.OrganizationRepository;
@@ -34,8 +35,15 @@ public class AdminService {
     }
 
     public OrganizationResponse getOrganizationById(UUID id) {
-        return toResponse(organizationRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + id)));
+        return toResponse(getOrganizationOrThrow(id));
+    }
+
+    public OrganizationResponse updateOrganization(UUID id, UpdateOrganizationRequest request) {
+        Organization org = getOrganizationOrThrow(id);
+        org.setName(request.getName());
+        org.setDescription(request.getDescription());
+        org.setRegistrationNumber(request.getRegistrationNumber());
+        return toResponse(organizationRepository.save(org));
     }
 
     private OrganizationResponse toResponse(Organization org) {
@@ -47,5 +55,10 @@ public class AdminService {
         dto.setAccountCount(org.getAccounts() != null ? org.getAccounts().size() : 0);
         dto.setCreatedAt(org.getCreatedAt());
         return dto;
+    }
+
+    private Organization getOrganizationOrThrow(UUID id) {
+        return organizationRepository.findById(id)
+            .orElseThrow(() -> new ResourceNotFoundException("Organization not found: " + id));
     }
 }

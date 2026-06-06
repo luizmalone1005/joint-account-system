@@ -1,5 +1,6 @@
 package com.jointbank.entity;
 
+import com.jointbank.enums.AccountStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -42,6 +43,10 @@ public class JointAccount {
      */
     @Column(nullable = false)
     private int requiredApprovals;
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private AccountStatus status = AccountStatus.ACTIVE;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "organization_id", nullable = false)

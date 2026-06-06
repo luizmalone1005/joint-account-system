@@ -2,7 +2,9 @@ package com.jointbank.controller;
 
 import com.jointbank.dto.AccountResponse;
 import com.jointbank.dto.CreateAccountRequest;
+import com.jointbank.dto.UpdateAccountRequest;
 import com.jointbank.entity.User;
+import com.jointbank.enums.AccountStatus;
 import com.jointbank.service.AccountService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,5 +45,25 @@ public class AccountController {
     @PreAuthorize("hasRole('BANKER')")
     public ResponseEntity<AccountResponse> createAccount(@Valid @RequestBody CreateAccountRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(accountService.createAccount(request));
+    }
+
+    /** PUT /api/accounts/{id} — Banker edits account details */
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('BANKER')")
+    public ResponseEntity<AccountResponse> updateAccount(
+        @PathVariable UUID id,
+        @Valid @RequestBody UpdateAccountRequest request
+    ) {
+        return ResponseEntity.ok(accountService.updateAccount(id, request));
+    }
+
+    /** PATCH /api/accounts/{id}/status?status=FROZEN */
+    @PatchMapping("/{id}/status")
+    @PreAuthorize("hasRole('BANKER')")
+    public ResponseEntity<AccountResponse> updateAccountStatus(
+        @PathVariable UUID id,
+        @RequestParam AccountStatus status
+    ) {
+        return ResponseEntity.ok(accountService.updateStatus(id, status));
     }
 }

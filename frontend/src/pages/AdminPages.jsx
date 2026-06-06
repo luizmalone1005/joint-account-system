@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { adminAPI } from '../services/api'
+import { useNavigate } from 'react-router-dom'
+import { adminAPI, userAPI } from '../services/api'
 import { formatDate, PageLoader, EmptyState, Modal } from '../components'
 import { Plus, Building2 } from 'lucide-react'
 
 export function OrganizationsPage() {
+  const navigate = useNavigate()
   const [orgs, setOrgs] = useState([])
   const [loading, setLoading] = useState(true)
   const [showCreate, setShowCreate] = useState(false)
@@ -55,7 +57,7 @@ export function OrganizationsPage() {
               </thead>
               <tbody>
                 {orgs.map(o => (
-                  <tr key={o.id}>
+                  <tr key={o.id} className="clickable-row" onClick={() => navigate(`/organizations/${o.id}`)}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <div style={{ width: 32, height: 32, borderRadius: 8, background: 'var(--surface-3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -105,11 +107,12 @@ export function OrganizationsPage() {
 }
 
 export function UsersPage() {
-  const [signatories, setSignatories] = useState([])
+  const navigate = useNavigate()
+  const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    adminAPI.getSignatories().then(res => setSignatories(res.data)).finally(() => setLoading(false))
+    userAPI.getAll().then(res => setUsers(res.data)).finally(() => setLoading(false))
   }, [])
 
   if (loading) return <PageLoader />
@@ -117,12 +120,12 @@ export function UsersPage() {
   return (
     <div className="page-container">
       <div className="page-header">
-        <h1>Signatories</h1>
-        <p>All registered signatory users in the system</p>
+        <h1>Users</h1>
+        <p>All registered banker and signatory users in the system</p>
       </div>
 
-      {signatories.length === 0 ? (
-        <EmptyState icon="👥" title="No signatories yet" message="Signatories register through the mobile app." />
+      {users.length === 0 ? (
+        <EmptyState icon="👥" title="No users yet" message="Users will appear here after registration." />
       ) : (
         <div className="card" style={{ padding: 0 }}>
           <div className="table-wrapper" style={{ border: 'none', borderRadius: 'var(--radius-lg)' }}>
@@ -132,11 +135,13 @@ export function UsersPage() {
                   <th>Name</th>
                   <th>Email</th>
                   <th>Phone</th>
+                  <th>Role</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
-                {signatories.map(s => (
-                  <tr key={s.id}>
+                {users.map(s => (
+                  <tr key={s.id} className="clickable-row" onClick={() => navigate(`/users/${s.id}`)}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <div style={{
@@ -152,6 +157,8 @@ export function UsersPage() {
                     </td>
                     <td>{s.email}</td>
                     <td style={{ fontFamily: 'JetBrains Mono', fontSize: 13 }}>{s.phoneNumber || '—'}</td>
+                    <td>{s.role}</td>
+                    <td>{s.enabled ? 'Enabled' : 'Disabled'}</td>
                   </tr>
                 ))}
               </tbody>
